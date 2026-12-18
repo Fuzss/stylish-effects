@@ -9,7 +9,6 @@ import fuzs.stylisheffects.common.StylishEffects;
 import fuzs.stylisheffects.common.client.gui.screens.inventory.effects.AbstractMobEffectExtractor;
 import fuzs.stylisheffects.common.config.ClientConfig;
 import fuzs.stylisheffects.common.config.WidgetType;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
@@ -50,7 +49,7 @@ public class EffectScreenHandler {
         }
     }
 
-    public static void extractStatusEffects(GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker) {
+    public static void extractStatusEffects(GuiGraphicsExtractor guiGraphics) {
         Minecraft minecraft = Minecraft.getInstance();
         if (guiMobEffectRenderer != null && !isScreenWithEffectsInInventory(minecraft.gui.screen())) {
             List<MobEffectInstance> mobEffects = guiMobEffectRenderer.getMobEffects(minecraft.player);
@@ -118,16 +117,16 @@ public class EffectScreenHandler {
         }
     }
 
-    public static void onAfterBackground(AbstractContainerScreen<?> screen, GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    public static void onAfterBackground(AbstractContainerScreen<?> screen, GuiGraphicsExtractor guiGraphics) {
         if (inventoryMobEffectRenderer != null) {
             List<MobEffectInstance> mobEffects = inventoryMobEffectRenderer.getMobEffects(screen.minecraft.player);
             if (!mobEffects.isEmpty()) {
                 inventoryMobEffectRenderer.init();
                 inventoryMobEffectRenderer.extractEffectWidgets(guiGraphics, mobEffects);
                 if (screen.getMenu().getCarried().isEmpty()) {
-                    inventoryMobEffectRenderer.getHoveredEffectTooltip(mouseX, mouseY, mobEffects)
+                    inventoryMobEffectRenderer.getHoveredEffectTooltip(guiGraphics.mouseX(), guiGraphics.mouseY(), mobEffects)
                             .ifPresent((List<Component> tooltip) -> {
-                                guiGraphics.setComponentTooltipForNextFrame(screen.getFont(), tooltip, mouseX, mouseY);
+                                guiGraphics.setComponentTooltipForNextFrame(screen.getFont(), tooltip, guiGraphics.mouseX(), guiGraphics.mouseY());
                             });
                 }
             }

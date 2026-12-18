@@ -1,6 +1,7 @@
 package fuzs.stylisheffects.common.client.util;
 
 import net.minecraft.ChatFormatting;
+import net.minecraft.client.renderer.blockentity.AbstractSignRenderer;
 import net.minecraft.network.chat.Style;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.item.DyeColor;
@@ -22,7 +23,7 @@ public class ColorUtil {
 
     public static Style getMobEffectStyle(MobEffectInstance mobEffect, @Nullable DyeColor dyeColor) {
         if (dyeColor != null) {
-            return Style.EMPTY.withColor(dyeColor.getTextColor());
+            return Style.EMPTY.withColor(AbstractSignRenderer.BRIGHT_TEXT_COLORS.pick(dyeColor));
         } else {
             int color = brightenColor(getPotionColor(mobEffect));
             return Style.EMPTY.withColor(color);

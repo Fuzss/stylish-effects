@@ -1,7 +1,7 @@
 package fuzs.stylisheffects.common.client;
 
 import fuzs.puzzleslib.common.api.client.core.v1.ClientModConstructor;
-import fuzs.puzzleslib.common.api.client.core.v1.context.GuiLayersContext;
+import fuzs.puzzleslib.common.api.client.core.v2.context.HudLayersContext;
 import fuzs.puzzleslib.common.api.client.event.v1.ClientLifecycleEvents;
 import fuzs.puzzleslib.common.api.client.event.v1.ClientTickEvents;
 import fuzs.puzzleslib.common.api.client.event.v1.gui.PrepareInventoryMobEffectsCallback;
@@ -38,8 +38,8 @@ public class StylishEffectsClient implements ClientModConstructor {
     }
 
     @Override
-    public void onRegisterGuiLayers(GuiLayersContext context) {
-        context.replaceGuiLayer(GuiLayersContext.STATUS_EFFECTS, (GuiLayersContext.Layer layer) -> {
+    public void onRegisterHudLayers(HudLayersContext context) {
+        context.replaceHudLayer(HudLayersContext.STATUS_EFFECTS, (HudLayersContext.Layer layer) -> {
             return EffectScreenHandler::extractStatusEffects;
         });
     }

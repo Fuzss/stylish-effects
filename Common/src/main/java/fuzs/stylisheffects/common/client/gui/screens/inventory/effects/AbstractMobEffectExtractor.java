@@ -13,15 +13,14 @@ import fuzs.stylisheffects.common.config.ScreenSide;
 import fuzs.stylisheffects.common.config.WidgetType;
 import fuzs.stylisheffects.common.services.ClientAbstractions;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.ActiveTextCollector;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.Hud;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.renderer.Rect2i;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.*;
 import net.minecraft.resources.Identifier;
@@ -202,13 +201,13 @@ public abstract class AbstractMobEffectExtractor {
     }
 
     /**
-     * @see Hud#extractEffects(GuiGraphicsExtractor, DeltaTracker)
+     * @see Hud#extractEffects(GuiGraphicsExtractor)
      */
     protected float getBlinkingAlpha(MobEffectInstance mobEffect) {
         if (!mobEffect.isAmbient() && !mobEffect.isInfiniteDuration() && mobEffect.getDuration() <= 200) {
             int duration = 10 - mobEffect.getDuration() / 20;
-            return Mth.clamp((float) mobEffect.getDuration() / 10.0F / 5.0F * 0.5F, 0.0F, 0.5F)
-                    + Mth.cos((float) mobEffect.getDuration() * (float) Math.PI / 5.0F) * Mth.clamp(
+            return Math.clamp((float) mobEffect.getDuration() / 10.0F / 5.0F * 0.5F, 0.0F, 0.5F)
+                    + Mth.cos((float) mobEffect.getDuration() * (float) Math.PI / 5.0F) * Math.clamp(
                     (float) duration / 10.0F * 0.25F, 0.0F, 0.25F);
         } else {
             return 1.0F;
@@ -232,7 +231,7 @@ public abstract class AbstractMobEffectExtractor {
     }
 
     public int getMaxClampedColumns() {
-        return Mth.clamp(this.getMaxColumns(), 1, this.config.effectPositions.maxColumns);
+        return Math.clamp(this.getMaxColumns(), 1, this.config.effectPositions.maxColumns);
     }
 
     private int getAdjustedHeight(List<MobEffectInstance> mobEffects) {
@@ -247,7 +246,7 @@ public abstract class AbstractMobEffectExtractor {
     }
 
     public int getMaxClampedRows() {
-        return Mth.clamp(this.getMaxRows(), 1, this.config.effectPositions.maxRows);
+        return Math.clamp(this.getMaxRows(), 1, this.config.effectPositions.maxRows);
     }
 
     public int getRows(List<MobEffectInstance> mobEffects) {
@@ -289,7 +288,7 @@ public abstract class AbstractMobEffectExtractor {
 
     protected void extractBackground(GuiGraphicsExtractor guiGraphics, int posX, int posY, MobEffectInstance mobEffect) {
         Identifier sprite = this.getEffectBackgroundSprite(mobEffect.isAmbient() && this.config.ambientBorder);
-        guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED,
+        guiGraphics.blitSprite(GuiPipeline.TEXTURED,
                 sprite,
                 posX,
                 posY,
@@ -313,7 +312,7 @@ public abstract class AbstractMobEffectExtractor {
                         durationScale));
                 boolean flipAxis = position.flipAxis != this.config.effectBar.flipAxis;
                 int color = this.config.effectBar.barColor.getMobEffectColor(mobEffect);
-                guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED,
+                guiGraphics.blitSprite(GuiPipeline.TEXTURED,
                         sprite,
                         posX + (flipAxis ? this.getWidgetWidth() - scaledWidth : 0),
                         posY + (flipAxis ? this.getWidgetHeight() - scaledHeight : 0),
@@ -336,7 +335,7 @@ public abstract class AbstractMobEffectExtractor {
         int color = ARGB.white(blinkingAlpha * (float) this.config.widgetTransparency);
         if (!this.extractCustomIcon(guiGraphics, spriteX, spriteY, mobEffect, color)) {
             Identifier sprite = Hud.getMobEffectSprite(mobEffect.getEffect());
-            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED,
+            guiGraphics.blitSprite(GuiPipeline.TEXTURED,
                     sprite,
                     spriteX,
                     spriteY,
@@ -382,7 +381,7 @@ public abstract class AbstractMobEffectExtractor {
             for (int i = -1; i <= 1; i++) {
                 for (int j = -1; j <= 1; j++) {
                     if (i != 0 || j != 0) {
-                        guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED,
+                        guiGraphics.blitSprite(GuiPipeline.TEXTURED,
                                 numberSprite,
                                 posX + offsetX + i,
                                 posY + offsetY + j,
@@ -394,7 +393,7 @@ public abstract class AbstractMobEffectExtractor {
             }
 
             int colorValue = ARGB.color((float) this.config.widgetTransparency, mobEffectColor);
-            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED,
+            guiGraphics.blitSprite(GuiPipeline.TEXTURED,
                     numberSprite,
                     posX + offsetX,
                     posY + offsetY,
